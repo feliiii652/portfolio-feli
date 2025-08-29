@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feli — Portfolio</title>
+  <meta name="description" content="Portfolio Feli | Data Science, Software, and UI."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0c10; --muted:#111218; --card:#0f1117; --text:#e8eaf0; --sub:#a9b0c3; --brand:#7c5cff; --brand-2:#00e6a7; --ring:rgba(124,92,255,.3);
+      --radius:18px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:radial-gradient(1200px 800px at 90% -10%,rgba(124,92,255,.20),transparent 60%),radial-gradient(800px 600px at -10% -10%,rgba(0,230,167,.15),transparent 50%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(1100px,92%);margin-inline:auto}
+
+    /* Header */
+    header{position:sticky;top:0;background:rgba(11,12,16,.6);backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid rgba(255,255,255,.06);z-index:50}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.4px}
+    .logo{width:34px;height:34px;border-radius:10px;background:conic-gradient(from 180deg at 50% 50%, var(--brand),var(--brand-2));box-shadow:0 6px 20px rgba(124,92,255,.35)}
+    .nav a.link{opacity:.8;padding:10px 14px;border-radius:12px}
+    .nav a.link:hover{background:rgba(255,255,255,.06);opacity:1}
+    .cta{display:flex;gap:10px;align-items:center}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03);cursor:pointer;transition:.2s;}
+    .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+    .btn.primary{background:linear-gradient(135deg,var(--brand) 0%, #5a3bff 40%, #2d7eff 100%);border-color:transparent}
+
+    /* Hero */
+    .hero{display:grid;gap:26px;grid-template-columns:1.1fr .9fr;align-items:center;padding:64px 0}
+    .chip{display:inline-flex;gap:8px;align-items:center;background:rgba(124,92,255,.12);border:1px solid var(--ring);padding:8px 12px;border-radius:999px;font-size:12px;color:#cfd6ff}
+    h1{font-size:clamp(28px,5vw,46px);line-height:1.1;margin:10px 0 6px}
+    .subtitle{color:var(--sub);font-size:clamp(14px,2vw,16px)}
+    .socials{display:flex;gap:12px;margin:16px 0 0}inst
+    .socials a{display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.03)}
+    .socials a:hover{border-color:rgba(124,92,255,.5);box-shadow:0 0 0 3px var(--ring)}
+    .avatar{
+      width:min(340px,100%);height:340px;border-radius:28px;
+      background:
+        radial-gradient(120px 140px at 70% 20%,rgba(0,230,167,.4),transparent 60%),
+        linear-gradient(135deg, rgba(124,92,255,.65), rgba(45,126,255,.55)),
+        url('') center/cover no-repeat;
+      border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow)
+    }
+
+    /* Sections */
+    section{padding:34px 0}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    .section-title h2{font-size:22px;margin:0}
+    .grid{display:grid;gap:16px}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    .card h3{margin:2px 0 10px;font-size:18px}
+    .meta{color:var(--sub);font-size:13px}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .tag{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+
+    /* Timeline */
+    .timeline{position:relative;padding-left:18px}
+    .timeline:before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--brand),transparent)}
+    .t-item{position:relative;padding:12px 0}
+    .t-item:before{content:"";position:absolute;left:-1px;top:18px;width:14px;height:14px;border-radius:99px;background:var(--brand);box-shadow:0 0 0 3px var(--ring)}
+
+    /* Footer */
+    footer{padding:30px 0 60px;color:var(--sub)}
+
+    /* Responsive */
+    @media (max-width:920px){
+      .hero{grid-template-columns:1fr;gap:18px}
+      .avatar{height:280px}
+      .grid.cols-3{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .grid.cols-3,.grid.cols-2{grid-template-columns:1fr}
+      .nav .hide-sm{display:none}
+    }
+    /* Visually-hidden for icons */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand"><div class="logo" aria-hidden="true"></div> Feli Portfolio</div>
+      <nav class="hide-sm">
+        <a class="link" href="#about">Tentang</a>
+        <a class="link" href="#skills">Skills</a>
+        <a class="link" href="#projects">Proyek</a>
+        <a class="link" href="#education">Pendidikan</a>
+        <a class="link" href="#contact">Kontak</a>
+      </nav>
+      <div class="cta">
+        <a class="btn" href="#contact" title="Contact Me">
+          <!-- Mail Icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.6"/><path d="M22 8l-7.89 5.26a3 3 0 0 1-3.34 0L2 8" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span>Hire Me</span>
+        </a>
+        <a class="btn primary" href="#projects">Lihat Proyek</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="chip">Aspiring Data Scientist • UI/UX Curious</span>
+        <h1>Hai, aku <span style="color:var(--brand)">Feli</span> 👋<br/>Suka data, desain, dan bikin solusi.</h1>
+        <p class="subtitle">Fokusku di Python, SQL, analisis, dan membangun aplikasi kecil yang rapi. Saat ini lagi eksplor <em>machine learning</em> untuk proyek kampus dan portofolio.</p>
+        <div class="socials" aria-label="Social links">
+          <a href="https://www.linkedin.com/in/felisyanurulamalia" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.7v2.2h.1c.7-1.2 2.5-2.5 5.1-2.5 5.5 0 6.5 3.6 6.5 8.4V24h-5V17c0-1.7 0-3.8-2.3-3.8-2.3 0-2.7 1.8-2.7 3.7V24h-5V8z"/></svg>
+            <span class="hide-sm">LinkedIn</span>
+            <span class="sr-only">Buka LinkedIn</span>
+          </a>
+          <a href="https://www.instagram.com/fichaasy.aml" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.6.6.3 1 .7 1.3 1.3.3.5.5 1.2.6 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.6 2.4-.3.6-.7 1-1.3 1.3-.5.3-1.2.5-2.4.6-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.6-.6-.3-1-.7-1.3-1.3-.3-.5-.5-1.2-.6-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.6-2.4.3-.6.7-1 1.3-1.3.5-.3 1.2-.5 2.4-.6C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.2 0 6.9.1 5.5.1 4.6.4 3.8.8 3 .2 2.2 1 1.7 1.8c-.4.8-.7 1.7-.7 3.1C1 6.2 1 6.7 1 10s0 3.8.1 5.1c.1 1.4.4 2.3.8 3.1.5.8 1.3 1.6 2.1 2.1.8.4 1.7.7 3.1.8C8.2 21.9 8.7 22 12 22s3.8 0 5.1-.1c1.4-.1 2.3-.4 3.1-.8.8-.5 1.6-1.3 2.1-2.1.4-.8.7-1.7.8-3.1.1-1.3.1-1.8.1-5.1s0-3.8-.1-5.1c-.1-1.4-.4-2.3-.8-3.1C21.6 1.6 20.8.8 20 .3 19.2-.1 18.3-.4 16.9-.4 15.6-.5 15.1-.5 12-.5S8.4-.5 7.1-.4C5.7-.3 4.8 0 4  .3 3.2.8 2.4 1.6 1.9 2.4c-.4.8-.7 1.7-.8 3.1C1 6.8 1 7.3 1 10s0 3.2.1 4.5c.1 1.4.4 2.3.8 3.1.5.8 1.3 1.6 2.1 2.1.8.4 1.7.7 3.1.8C8.8 20.9 9.3 21 12 21s3.2 0 4.5-.1c1.4-.1 2.3-.4 3.1-.8.8-.5 1.6-1.3 2.1-2.1.4-.8.7-1.7.8-3.1.1-1.3.1-1.8.1-5.1s0-3.2-.1-4.5c-.1-1.4-.4-2.3-.8-3.1C20.8.6 20 .3 18.6.2 17.3.1 16.8.1 12 .1z"/><circle cx="12" cy="12" r="3.4"/></svg>
+            <span class="hide-sm">Instagram</span>
+            <span class="sr-only">Buka Instagram</span>
+          </a>
+          <a href="https://github.com/feliiii652" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 .  1.4 2 .  1.4 1.2 2 3.1 1.4 3.8 1.1.1-.9.5-1.4.8-1.7-2.7-.3-5.6-1.4-5.6-6.3 0-1.4.5-2.5 1.3-3.4-.1-.3-.6-1.7.1-3.5 0 0 1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.8.2 3.2.1 3.5.8.9 1.3 2 1.3 3.4 0 4.9-2.9 6-5.6 6.3.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.9.6A12 12 0 0 0 12 .5z"/></svg>
+            <span class="hide-sm">GitHub</span>
+            <span class="sr-only">Buka GitHub</span>
+          </a>
+          <a href="mailto:felisyanurulamalia@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6Zm2 0 8 6 8-6"/></svg>
+            <span class="hide-sm">Email</span>
+            <span class="sr-only">Kirim email</span>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="avatar" role="img" aria-label="Foto/placeholder"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <div class="section-title">
+        <h2>Tentang Saya</h2>
+      </div>
+      <div class="card">
+        <p>Nama aku <strong>Feli</strong> (Felisya Nurul Amalia). Mahasiswa yang tertarik pada <em>data science</em>, analisis, dan pembuatan aplikasi sederhana. Aku suka mengubah data mentah menjadi insight dan visual yang enak dilihat.</p>
+        <p>Belajar dan praktik lewat proyek kampus/mandiri: prediksi kesehatan mental, sistem perpustakaan dengan GUI, hingga desain skema database untuk toko online.</p>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="section-title">
+        <h2>Skills & Tools</h2>
+      </div>
+      <div class="grid cols-3">
+        <div class="card">
+          <h3>Programming</h3>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">HTML/CSS</span><span class="tag">Tkinter</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Data</h3>
+          <div class="tags">
+            <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span><span class="tag">Scikit-learn</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Database & Ops</h3>
+          <div class="tags">
+            <span class="tag">MySQL</span><span class="tag">PostgreSQL</span><span class="tag">Git</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <div class="section-title">
+        <h2>Proyek Pilihan</h2>
+        <a class="btn" href="#" title="Unduh CV">Unduh CV</a>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <h3>Capstone: Mental Health Prediction</h3>
+          <p class="meta">Kaggle • Python • Scikit-learn</p>
+          <p>Mengelola dataset kesehatan mental, eksplorasi data, fitur engineering, dan membangun model klasifikasi untuk memprediksi risiko.</p>
+          <div class="tags"><span class="tag">EDA</span><span class="tag">Classification</span><span class="tag">Pipeline</span></div>
+        </article>
+        <article class="card">
+          <h3>Library Management (Tkinter + MySQL)</h3>
+          <p class="meta">Desktop App • CRUD • Auth</p>
+          <p>Aplikasi GUI untuk registrasi pengguna, peminjaman buku, riwayat, dan manajemen stok. Tampilan rapi & terpusat.</p>
+          <div class="tags"><span class="tag">Tkinter</span><span class="tag">MySQL</span><span class="tag">UI</span></div>
+        </article>
+        <article class="card">
+          <h3><a href="projectEcommerce.html" target="_blank">Online Shop Database (SQL)</a></h3>
+          <p class="meta">Schema • Query • Report</p>
+          <p>Merancang skema, relasi, dan query transaksi/penjualan. Termasuk laporan insight mingguan untuk manajer.</p>
+          <div class="tags"><span class="tag">ERD</span><span class="tag">Joins</span><span class="tag">Aggregation</span></div>
+        </article>
+        <article class="card">
+          <h3>Crypto News Text Classification</h3>
+          <p class="meta">NLP • TF‑IDF</p>
+          <p>Membersihkan data berita, labeling, dan pelatihan model untuk klasifikasi sentimen/topik.</p>
+          <div class="tags"><span class="tag">NLP</span><span class="tag">TF‑IDF</span><span class="tag">LogReg</span></div>
+        </article>
+        <article class="card">
+          <h3>Pathfinding: Dijkstra vs Others</h3>
+          <p class="meta">Algorithms • Benchmark</p>
+          <p>Membandingkan efisiensi Dijkstra dengan metode lain pada graf simulasi, disertai visualisasi waktu eksekusi.</p>
+          <div class="tags"><span class="tag">Algo</span><span class="tag">Complexity</span><span class="tag">Viz</span></div>
+        </article>
+        <article class="card">
+          <h3>Dashboard Aktivitas AI Mahasiswa</h3>
+          <p class="meta">Web • Analytics</p>
+          <p>UI dashboard untuk merekam penggunaan AI (tanggal, jenis, frekuensi) dan evaluasi efektivitas.</p>
+          <div class="tags"><span class="tag">Frontend</span><span class="tag">DataViz</span><span class="tag">UX</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Education / Certificates -->
+    <section id="education">
+      <div class="section-title"><h2>Pendidikan & Sertifikat</h2></div>
+      <div class="grid cols-2">
+        <div class="card timeline">
+          <div class="t-item">
+            <h3>S1 — (Isikan Universitas)</h3>
+            <p class="meta">2022 – Sekarang • Informatika / Sistem Informasi</p>
+            <p>Mata kuliah relevan: Data Mining, Machine Learning, Matematika Diskrit.</p>
+          </div>
+          <div class="t-item">
+            <h3>Bootcamp / Course</h3>
+            <p class="meta">Hacktiv8 / Dicoding / Coursera</p>
+            <p>Analisis data, Python untuk Data Science, SQL untuk Analitycs.</p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Highlight</h3>
+          <ul>
+            <li>Juara / Penghargaan (opsional)</li>
+            <li>Asisten praktikum / Panitia (opsional)</li>
+            <li>Kontribusi open-source kecil (opsional)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="section-title"><h2>Kontak</h2></div>
+      <div class="card">
+        <p>Aku terbuka untuk kolaborasi, magang, atau freelance mini project. Yuk ngobrol!</p>
+        <div class="socials">
+          <!-- Ganti # dengan link kamu -->
+          <a href="https://www.linkedin.com/in/felisya nurul amalia" target="_blank" rel="noopener" title="LinkedIn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5zM0 8h5v16H0V8zm7.5 0h4.7v2.2h.1c.7-1.2 2.5-2.5 5.1-2.5 5.5 0 6.5 3.6 6.5 8.4V24h-5V17c0-1.7 0-3.8-2.3-3.8-2.3 0-2.7 1.8-2.7 3.7V24h-5V8z"/></svg>
+            <span class="hide-sm">LinkedIn</span>
+          </a>
+          <a href="https://instagram.com/fichaasy.aml" target="_blank" rel="noopener" title="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.9.3 2.4.6.6.3 1 .7 1.3 1.3.3.5.5 1.2.6 2.4.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.9-.6 2.4-.3.6-.7 1-1.3 1.3-.5.3-1.2.5-2.4.6-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.9-.3-2.4-.6-.6-.3-1-.7-1.3-1.3-.3-.5-.5-1.2-.6-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.9.6-2.4.3-.6.7-1 1.3-1.3.5-.3 1.2-.5 2.4-.6C8.4 2.2 8.8 2.2 12 2.2m0-2.2C8.7 0 8.2 0 6.9.1 5.5.1 4.6.4 3.8.8 3 .2 2.2 1 1.7 1.8c-.4.8-.7 1.7-.7 3.1C1 6.2 1 6.7 1 10s0 3.8.1 5.1c.1 1.4.4 2.3.8 3.1.5.8 1.3 1.6 2.1 2.1.8.4 1.7.7 3.1.8C8.2 21.9 8.7 22 12 22s3.8 0 5.1-.1c1.4-.1 2.3-.4 3.1-.8.8-.5 1.6-1.3 2.1-2.1.4-.8.7-1.7.8-3.1.1-1.3.1-1.8.1-5.1s0-3.8-.1-5.1c-.1-1.4-.4-2.3-.8-3.1C20.8.6 20 .3 18.6.2 17.3.1 16.8.1 12 .1z"/><circle cx="12" cy="12" r="3.4"/></svg>
+            <span class="hide-sm">Instagram</span>
+          </a>
+          <a href="https://github.com/feliiii652" target="_blank" rel="noopener" title="GitHub">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 .  1.4 2 .  1.4 1.2 2 3.1 1.4 3.8 1.1.1-.9.5-1.4.8-1.7-2.7-.3-5.6-1.4-5.6-6.3 0-1.4.5-2.5 1.3-3.4-.1-.3-.6-1.7.1-3.5 0 0 1-.3 3.5 1.3a12 12 0 0 1 6.4 0c2.4-1.6 3.5-1.3 3.5-1.3.7 1.8.2 3.2.1 3.5.8.9 1.3 2 1.3 3.4 0 4.9-2.9 6-5.6 6.3.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.9.6A12 12 0 0 0 12 .5z"/></svg>
+            <span class="hide-sm">GitHub</span>
+          </a>
+          <a href="mailto:felisyanurulamalia@email.com" title="Email">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6Zm2 0 8 6 8-6"/></svg>
+            <span class="hide-sm">Email</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    © <span id="y"></span> Feli •
+  </footer>
+
+  <script>
+    // Tahun dinamis di footer
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
